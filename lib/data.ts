@@ -109,6 +109,46 @@ export const featuredProjects: Project[] = [
     ],
   },
   {
+  slug: "dawa-saathi",
+  name: "Dawa Saathi",
+  tagline:
+    "AI-powered Telegram medicine awareness bot that reads medicine strips using Claude Vision and explains them in simple human language.",
+  status: "live",
+  statusLabel: "Live · Telegram Bot",
+  meta: "AI Vision · Safety-first · 2026",
+  tech: [
+    "Node.js",
+    "TypeScript",
+    "Telegram Bot API",
+    "Claude Vision",
+    "Redis",
+    "PostgreSQL",
+    "Docker",
+    "Anthropic SDK",
+    "Pino",
+    "Zod",
+    "Express",
+  ],
+  wins: [
+    "Built a 2-stage AI pipeline (read → explain) so the system never guesses and explains in a single unsafe step.",
+    "Used Claude Vision instead of traditional OCR to accurately read real Indian medicine strips with reflective packaging and noisy text.",
+    "Implemented a confidence gate (0.75 threshold) — low-confidence medicine reads are rejected and users are asked for a clearer image instead of risking hallucinated medicine names.",
+    "Purpose-aware flow: after reading the medicine, the bot asks why the user is taking it and tailors the awareness response to reduce unnecessary panic.",
+    "Two-tier caching system (Redis → Postgres) keyed by medicine + purpose to avoid repeated AI calls and reduce operational cost.",
+    "Safety-first architecture with disclaimer enforcement, no diagnosis/prescription logic, Redis-based daily rate limits, and graceful fallback handling.",
+  ],
+  links: [
+    {
+      label: "Telegram Bot",
+      url: "https://t.me/dawasaathi_bot",
+    },
+    {
+      label: "GitHub",
+      url: "https://github.com/SurajKhonde/Dawa_saathi_mediAssist",
+    },
+  ],
+},
+  {
     slug: "nexus",
     name: "Nexus",
     tagline:
