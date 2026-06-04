@@ -15,7 +15,7 @@ export const profile = {
   resumeUrl: "/resume.pdf",
   // The line that says who you actually are
   tagline:
-    "I ship production Node.js / TypeScript systems end-to-end — schema design through CI/CD. I'm drawn to real problems with real users, not leaderboards.",
+    "I build and ship production Node.js / TypeScript systems end-to-end — from schema design through CI/CD. What pulls me in is solving real problems for real people.",
 };
 
 export const currentlyBuilding = {
@@ -84,8 +84,8 @@ export const featuredProjects: Project[] = [
     name: "ChatGPT Exporter",
     tagline:
       "Chrome extension that exports any ChatGPT conversation to clean Markdown. Three fallback strategies so it never fails the user.",
-    status: "review",
-    statusLabel: "In Chrome Web Store review · Launching soon",
+    status: "live",
+    statusLabel: "Live · Chrome Web Store",
     meta: "Manifest V3 · Open-source · 2025",
     tech: [
       "Manifest V3",
@@ -102,7 +102,9 @@ export const featuredProjects: Project[] = [
       "Popup state persists across closes via page localStorage; status indicators, animated counter, keyboard shortcuts (1/2/3).",
     ],
     links: [
-      {
+      {label:"Live",
+        url:"https://chromewebstore.google.com/detail/pmkhjmgnkohjdgninjfkdcegfkmnkfca?utm_source=item-share-cb"
+      },{
         label: "GitHub",
         url: "https://github.com/SurajKhonde/chatgpt-exporter",
       },
@@ -216,14 +218,15 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     role: "Software Engineer",
-    company: "Advento Technologies",
-    context: "Banking virtual-assistant platform",
+    company: "Kore.ai (via Advento Technologies)",
+    context: "Conversational-AI assistant for banking — home-loan & credit-card support",
     location: "Hyderabad",
     dates: "Sep 2025 — Jan 2026",
     wins: [
-      "Built WebSocket-based bot-to-agent escalation flow handling 1000+ concurrent sessions; handoff latency down ~25%.",
-      "Moved file uploads to presigned S3 URLs so binaries skip the API entirely — server CPU down ~40%, upload time ~20%.",
-      "Rewrote slow report queries with explicit joins and composite indexes; disk I/O down ~35%.",
+      "Worked on the team behind an LLM support assistant that answers banking queries — home loans, credit cards, interest rates, loan tenure — using RAG over product docs to deflect routine questions from human agents.",
+      "Built the bot-to-agent handoff over WebSocket with a Redis-backed queue, so a session escalates to a live agent when user intent is high or model confidence is low, instead of guessing.",
+      "Added a confidence gate with grounded, doc-only prompting so the assistant routes uncertain answers to a human rather than risk a wrong reply.",
+      "Built a Claude vision agent for the WhatsApp channel that reads uploaded bills (image or PDF), extracts the amounts into the accounting (Tally) workflow, and asks the user to resend when the image is unclear.",
     ],
   },
   {
@@ -233,10 +236,11 @@ export const experience: Experience[] = [
     location: "Jaipur",
     dates: "May 2024 — Jul 2025",
     wins: [
-      "Streamed filtered Binance market data over Socket.IO with Redis pub/sub fan-out — each session only receives the symbols it subscribed to.",
-      "Restructured the Binance WebSocket consumer into a batched event pipeline; WebSocket-process CPU down ~30% at the same per-tick freshness.",
-      "Sustained 10K+ events/min across live updates, webhook ingestion, and reporting under concurrent load.",
-      "Hardened webhook ingestion with idempotency checks and a buffered queue — no dropped events on upstream burst traffic.",
+      "Re-architected the live-price feed from a 1-second MySQL poll to an event-driven Redis publisher/subscriber model — filtered Binance ticks land in Redis and fan out to subscribed Socket.IO clients, cutting price-delivery delay from up to ~1s to near real-time.",
+      "Took live prices off the database hot path — stored only the latest value per coin in Redis and snapshotted to MySQL on an interval instead of writing every tick, removing continuous per-tick writes and per-second polling reads.",
+      "Cut infrastructure cost ~40% by serving real-time data over Redis pub/sub instead of a heavier message-broker setup (e.g. Kafka) and removing the bulk of recurring database calls — sized deliberately for the platform's ~100–500 active users.",
+      "Moved signup email verification off the request–response cycle into a Redis-backed async job — the API enqueues and responds immediately instead of blocking on the email send, cutting signup response time from ~1–2s to under ~100ms.",
+      "Restructured the app into a modular monolith — an API server for admin/client requests and background jobs, plus a dedicated socket server holding the single Binance connection — filtering to the ~20 most-traded coins and exposing a Redis \"market-live\" flag so clients always knew prices were fresh.",
     ],
   },
   {
@@ -244,13 +248,22 @@ export const experience: Experience[] = [
     company: "Avisirah Technologies",
     context: "Real-time social platform",
     location: "Hyderabad",
-    dates: "Mar 2022 — Feb 2024",
+    dates: "Mar 2022 — May 2024",
     wins: [
       "Built feed and messaging APIs on Node/Express + MongoDB with Redis as read-cache for hot timelines.",
       "Implemented JWT access/refresh auth with HttpOnly cookies and RBAC across admin / user / moderator routes.",
       "Extracted shared middleware (auth, validation, pagination, error formatting) into a reusable layer used across every module.",
       "Cached high-read endpoints in Redis with TTL invalidation; p50 response time down ~20%.",
+      "Delivered real-time chat, presence, and read receipts over Socket.IO with Redis-backed fan-out across instances.",
     ],
+  },
+  {
+    role: "Financial Advisor",
+    company: "Aditya Birla Capital",
+    context: "Financial advisory — pivoted to software engineering in 2022",
+    location: "India",
+    dates: "2019 — Feb 2022",
+    wins: [],
   },
 ];
 

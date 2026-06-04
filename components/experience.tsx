@@ -10,7 +10,7 @@ export default function Experience() {
           index="02"
           eyebrow="Where I've shipped"
           title="Experience"
-          description="Three companies. One thread — performance and reliability. Numbers are honest measurements from production, not guesses."
+          description="Three engineering roles, and the finance career that came before them. One thread runs through all of it — a quiet focus on performance, reliability, and results measured from real production."
         />
 
         <div className="space-y-12">
